@@ -1,0 +1,49 @@
+plugins {
+  id 'java'
+  id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+
+group = findProperty("groupId")
+version = findProperty("pluginVersion")
+
+repositories {
+  mavenCentral()
+  maven { url = 'https://repo.papermc.io/repository/maven-public/' }
+}
+
+dependencies {
+  compileOnly "io.papermc.paper:paper-api:1.20.6-R0.1-SNAPSHOT"
+  implementation "com.fasterxml.jackson.core:jackson-databind:2.17.2"
+  implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.17.2"
+}
+
+java {
+  toolchain {
+    languageVersion = JavaLanguageVersion.of((findProperty("javaVersion") as String).toInteger())
+  }
+}
+
+shadowJar {
+  archiveFileName.set('Level114.jar')
+}
+
+// Make the shaded jar the default artifact produced by 'build'
+tasks.build {
+  dependsOn tasks.shadowJar
+}
+
+artifacts {
+  archives tasks.shadowJar.archiveFile
+}
+
+// Disable the plain jar to avoid duplicate artifacts and ensure shaded jar is used
+tasks.jar {
+  enabled = false
+}
+
+// Expand placeholders like ${pluginVersion} in plugin.yml
+tasks.processResources {
+  filesMatching('plugin.yml') {
+    expand(project.properties)
+  }
+}

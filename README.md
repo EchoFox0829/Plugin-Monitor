@@ -39,7 +39,7 @@ The Level114 Miner Monitor is a Bukkit/Paper plugin that collects server perform
 The plugin creates a `config.yml` file in the `plugins/Level114/` directory with the following settings:
 
 ```yaml
-url: "http://collector.level114.io"
+url: "https://collector.level114.io"
 serverId: ""
 serverApiKey: ""
 sendReportPeriodTicks: 1200
@@ -158,7 +158,7 @@ This project is licensed under the terms specified in the project repository.
 
 ## Version History
 
-- **v0.1.2**: Current version with enhanced reporting and status commands
+- **v0.1.3**: Current version with enhanced reporting and status commands
 - See the releases page for detailed changelog
 
 ---

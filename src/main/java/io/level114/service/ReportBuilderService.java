@@ -91,9 +91,15 @@ public final class ReportBuilderService {
             Player p = new Player();
             p.setName(bp.getName());
             p.setUuid(bp.getUniqueId().toString());
+            p.setPower(resolvePlayerPower(bp));
             list.add(p);
         }
         return list;
+    }
+
+    private double resolvePlayerPower(org.bukkit.entity.Player player) {
+        // Collector expects a floating-point power metric; default to 0.0 until actual data is wired in.
+        return 0.0d;
     }
 
     private List<String> collectPluginNames() {

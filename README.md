@@ -158,7 +158,12 @@ This project is licensed under the terms specified in the project repository.
 
 ## Version History
 
-- **v0.1.3**: Current version with enhanced reporting and status commands
+**v0.1.4**:
+- Added a placeholder `power` attribute to each reported player so the collector's new player-power validation no longer rejects payloads.
+- Fixed report signature failures by serialising player power as a floating-point number, matching the collector's expectation.
+
+- **v0.1.3**: 
+- Version with enhanced reporting and status commands
 - See the releases page for detailed changelog
 
 ---
